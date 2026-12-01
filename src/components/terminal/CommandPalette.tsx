@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 
 import { runCommand } from '@/components/terminal/commands'
+import { useHud } from '@/hooks/useHud'
 import { useTheme } from '@/hooks/useTheme'
 
 interface HistoryEntry {
@@ -17,7 +18,7 @@ interface CommandPaletteProps {
   onClose: () => void
 }
 
-const SUGGESTIONS = ['about', 'projects', 'skills', 'experience', 'contact', 'help']
+const SUGGESTIONS = ['about', 'logs', 'achievements', 'projects', 'games', 'contact', 'help']
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [value, setValue] = useState('')
@@ -28,6 +29,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const { setTheme } = useTheme()
+  const { openOverlay } = useHud()
   const idRef = useRef(0)
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       navigate,
       closePalette: onClose,
       setTheme,
+      openOverlay,
     })
 
     idRef.current += 1
@@ -117,12 +120,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-lg overflow-hidden rounded-lg border border-line-strong bg-base-raised shadow-2xl"
+            className="relative w-full max-w-lg overflow-hidden border border-red bg-card shadow-2xl"
           >
             <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-ink-faint/40" />
-              <span className="h-2.5 w-2.5 rounded-full bg-ink-faint/40" />
-              <span className="h-2.5 w-2.5 rounded-full bg-ink-faint/40" />
+              <span className="h-2 w-2 bg-red/50" />
+              <span className="h-2 w-2 bg-red/50" />
+              <span className="h-2 w-2 bg-red/50" />
               <span className="ml-2 font-mono text-xs text-ink-faint">
                 guest@portfolio: ~
               </span>
@@ -168,7 +171,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   key={suggestion}
                   type="button"
                   onClick={() => setValue(suggestion)}
-                  className="rounded border border-line px-2 py-0.5 font-mono text-xs text-ink-faint transition-colors duration-150 hover:border-line-strong hover:text-ink-muted"
+                  className="border border-line px-2 py-0.5 font-mono text-xs text-ink-faint transition-colors duration-150 hover:border-line-strong hover:text-ink-muted"
                 >
                   {suggestion}
                 </button>

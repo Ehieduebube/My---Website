@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#000003" />
 
     <title>Ehiedu Ebube - Frontend Developer</title>
     <meta
@@ -29,18 +29,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Iceland&family=Iceberg&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored === 'light' || stored === 'dark'
-            ? stored
-            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-          document.documentElement.classList.toggle('dark', theme === 'dark');
+          // Dark is the design as drawn; light only if the visitor chose it.
+          var root = document.documentElement;
+          var theme = localStorage.getItem('hud-theme');
+          root.classList.toggle('dark', theme !== 'light');
+          var text = parseFloat(localStorage.getItem('text-size'));
+          if (text >= 12 && text <= 32) root.style.fontSize = text + 'px';
+          var size = parseFloat(localStorage.getItem('hud-size'));
+          if (size >= 0.8 && size <= 1.2) root.style.setProperty('--hud-zoom', String(size));
         } catch (e) {
           document.documentElement.classList.add('dark');
         }

@@ -2,6 +2,7 @@ export interface CommandContext {
   navigate: (path: string) => void
   closePalette: () => void
   setTheme: (theme: 'light' | 'dark') => void
+  openOverlay: (overlay: 'hire' | 'connect' | 'credits' | 'settings') => void
 }
 
 export interface CommandResult {
@@ -32,28 +33,44 @@ export const commands: Record<string, CommandDef> = {
     }),
   },
   about: {
-    description: 'jump to the about section',
-    run: (_args, ctx) => goto('/#about', ctx, ['opening about...']),
+    description: 'open the about screen',
+    run: (_args, ctx) => goto('/about', ctx, ['opening about...']),
   },
   projects: {
-    description: 'open the full projects list',
+    description: 'open the creations archive',
     run: (_args, ctx) => goto('/projects', ctx, ['loading projects...']),
   },
-  skills: {
-    description: 'jump to the skills section',
-    run: (_args, ctx) => goto('/#skills', ctx, ['loading skill set...']),
+  achievements: {
+    description: 'open achievements and skills',
+    run: (_args, ctx) => goto('/achievements', ctx, ['loading achievements...']),
   },
-  experience: {
-    description: 'jump to the experience timeline',
-    run: (_args, ctx) => goto('/#experience', ctx, ['fetching experience...']),
+  logs: {
+    description: 'open the data logs',
+    run: (_args, ctx) => goto('/logs', ctx, ['fetching logs...']),
+  },
+  games: {
+    description: 'open the mini games',
+    run: (_args, ctx) => goto('/games', ctx, ['loading mini games...']),
   },
   contact: {
-    description: 'jump to the contact section',
-    run: (_args, ctx) => goto('/#contact', ctx, ['opening contact...']),
+    description: 'open the connection form',
+    run: (_args, ctx) => {
+      ctx.closePalette()
+      setTimeout(() => ctx.openOverlay('connect'), 250)
+      return { lines: ['opening connection...'] }
+    },
+  },
+  credits: {
+    description: 'show the credits',
+    run: (_args, ctx) => {
+      ctx.closePalette()
+      setTimeout(() => ctx.openOverlay('credits'), 250)
+      return { lines: ['rolling credits...'] }
+    },
   },
   home: {
-    description: 'go to the home page',
-    run: (_args, ctx) => goto('/#home', ctx, ['returning home...']),
+    description: 'return to the beginning',
+    run: (_args, ctx) => goto('/', ctx, ['returning home...']),
   },
   theme: {
     description: 'theme [dark|light] - switch color theme',

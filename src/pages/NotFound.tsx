@@ -1,6 +1,5 @@
-import { ArrowLeft } from 'lucide-react'
-
-import { RouterButtonLink } from '@/components/ui/RouterButtonLink'
+import { HudButton } from '@/components/hud/HudButton'
+import { ScreenTitle } from '@/components/hud/ScreenTitle'
 import { useSeo } from '@/lib/seo'
 
 export function NotFound() {
@@ -10,17 +9,18 @@ export function NotFound() {
   })
 
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
-      <p className="font-mono text-sm text-accent">error 404</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-        Page not found
-      </h1>
-      <p className="mt-4 max-w-sm text-balance text-ink-muted">
+    <div className="flex min-h-[60vh] flex-col items-center pb-24 xl:min-h-full">
+      <ScreenTitle>Signal lost</ScreenTitle>
+      <p aria-hidden className="mt-10 select-none font-display font-extrabold leading-[0.8] tracking-[-0.06em] text-red [font-size:clamp(7rem,20vw,16rem)]">
+        404
+      </p>
+      <h2 className="mt-8 font-sans text-[1.125rem] font-normal tracking-hud text-ink">Page not found</h2>
+      <p className="mt-3 max-w-sm px-4 text-center text-base leading-4 tracking-hud text-ink-muted">
         The page you're looking for doesn't exist, or has moved.
       </p>
-      <RouterButtonLink to="/" icon={<ArrowLeft className="h-4 w-4" />} iconPosition="left" className="mt-8">
-        Back home
-      </RouterButtonLink>
+      <HudButton to="/" variant="solid" className="mt-8 px-8">
+        Back to the beginning
+      </HudButton>
     </div>
   )
 }

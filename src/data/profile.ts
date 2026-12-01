@@ -9,6 +9,8 @@ export const profile = {
   initials: 'EE',
   role: 'Frontend Developer',
   location: 'Available for work',
+  /** Shown at the foot of the left column. */
+  motto: 'Build. Improve. Ship.',
   tagline: 'I build responsive, interactive web experiences with React and TypeScript.',
   bio: [
     "I'm a frontend developer who spends most of my time in React and TypeScript, turning designs and requirements into interfaces that actually hold up in production - not just in a demo.",
