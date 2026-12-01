@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Settings, Sun } from 'lucide-react'
 
 import { useHud } from '@/hooks/useHud'
 import { useTheme } from '@/hooks/useTheme'
@@ -23,7 +23,7 @@ function Counter({ value, label }: { value: string; label: string }) {
 
 /** The top readout: level, coins, credits, the two clocks and a dark/light switch. */
 export function StatusBar() {
-  const { coins } = useHud()
+  const { coins, openOverlay } = useHud()
   const { theme, toggleTheme } = useTheme()
   const [now, setNow] = useState(() => new Date())
 
@@ -54,6 +54,15 @@ export function StatusBar() {
           className="-mt-[3px] flex h-[33px] w-[33px] items-center justify-center border border-red text-red transition-colors hover:bg-red hover:text-accent-ink"
         >
           {theme === 'dark' ? <Sun className="h-4 w-4" strokeWidth={1.6} /> : <Moon className="h-4 w-4" strokeWidth={1.6} />}
+        </button>
+        <button
+          type="button"
+          onClick={() => openOverlay('settings')}
+          aria-label="Open visual settings"
+          title="Visual settings"
+          className="-mt-[3px] flex h-[33px] w-[33px] items-center justify-center border border-red text-red transition-colors hover:bg-red hover:text-accent-ink"
+        >
+          <Settings className="h-4 w-4" strokeWidth={1.6} />
         </button>
       </div>
     </header>
